@@ -18,23 +18,54 @@ const writeData = async (data) => {
 
 export const getAllProducts = async (req, res, next) => {
   try {
+    const products = await readData();
+    res.json({ products });
     // [To-Do 3] 👉 Read products from JSON file
-
   } catch (err) {
     next(err);
   }
 };
 
 export const getProductById = async (req, res, next) => {
+  try{
     // [To-Do 2] 👉 Fetch product by id successfully
-    // [To-Do 5] 👉 Handle product not found scenario and get Product by Id
 
+    const id = parseInt(req.params.id);
+    const products = await readData();
+    const product = products.find (p => p.id === id);
+    // [To-Do 5] 👉 Handle product not found scenario and get Product by Id
+    if (product){
+      res.json(product);
+    }else{
+      res.status(404).json({error: 'Product not found'})
+    }
+    res.json(product);
+  }catch(err){
+    next(err);
+  }
 };
 
 export const addProduct = async (req, res, next) => {
   try {
     // [To-Do 1] 👉 Create product successfully
+
+    const {name, price} = req.body;
+
+
     // [To-Do 4] 👉 Handle Invalid product data scenario and create a new product
+
+    if (!name || typeof price !== 'number') {
+      return res.status(400).json({error: 'Invalid product data'})
+    }
+
+    const products = await readData();
+
+    const newId  = products.length > 0 ? products[products.length - 1].id +1 : 1;
+    const newProduct = {id : newId,name,price};
+    products.push(newProduct);
+
+    await writeData (products);
+    res.status(201).json(newProduct);
 
   } catch (err) {
     next(err);

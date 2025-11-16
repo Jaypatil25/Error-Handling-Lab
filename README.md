@@ -79,7 +79,7 @@ Error should be sent in JSON format like :
 
 ### **2️⃣ Route for Undefined Endpoints (404 Handler)**
 
-In your `app.js`, define a route handler for any undefined routes. 
+In your `server.js`, define a route handler for any undefined routes. 
 
 Example:
 ```js
